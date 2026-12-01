@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración - Director de Programa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800">
+  <header class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
+    <div>
+      <h1 class="text-xl font-bold">Panel de Administración — Director de Programa</h1>
+      <p class="text-sm text-slate-300">
+        Director: <span id="nombre_director" class="font-semibold text-white">Director</span>
+      </p>
+    </div>
+    <button
+      id="btn_cerrar_sesion_admin"
+      type="button"
+      class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition"
+    >
+      Cerrar sesión
+    </button>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-6">
+    <div
+      id="mensaje_admin"
+      class="hidden mb-6 px-4 py-3 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 text-sm font-medium"
+    ></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- COLUMNA 1: MATERIAS Y ENLACE -->
+      <section class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 mb-3">1. Materias / Asignación</h2>
+          <form id="form_materia_admin" class="space-y-3">
+            <div>
+              <label for="input_nombre_materia" class="block text-sm font-medium mb-1">Nombre de materia / carrera</label>
+              <input
+                id="input_nombre_materia"
+                type="text"
+                placeholder="Ej. Calculo 2 o Ingenieria"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="select_profesor_materia" class="block text-sm font-medium mb-1">Enlazar profesor</label>
+              <select
+                id="select_profesor_materia"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"
+              >
+                <option value="">-- Seleccionar profesor --</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="select_estudiante_materia" class="block text-sm font-medium mb-1">Enlazar estudiante (opcional)</label>
+              <select
+                id="select_estudiante_materia"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"
+              >
+                <option value="">-- Seleccionar estudiante --</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg text-sm transition"
+            >
+              Guardar y enlazar materia
+            </button>
+          </form>
+
+          <hr class="my-5 border-slate-200" />
+          <h3 class="text-sm font-bold uppercase tracking-wide text-slate-500 mb-3">Materias activas</h3>
+          <ul id="lista_materias_admin" class="space-y-2 text-sm"></ul>
+        </div>
+      </section>
+
+      <!-- COLUMNA 2: PROFESORES -->
+      <section class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 mb-3">2. Profesores</h2>
+          <form id="form_profesor_admin" class="space-y-3">
+            <div>
+              <label for="input_nombre_profesor" class="block text-sm font-medium mb-1">Nombre y apellido</label>
+              <input
+                id="input_nombre_profesor"
+                type="text"
+                placeholder="Ej. Carlos Ruiz"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="input_correo_profesor" class="block text-sm font-medium mb-1">Correo</label>
+              <input
+                id="input_correo_profesor"
+                type="email"
+                placeholder="carlos@profe.com"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="input_clave_profesor" class="block text-sm font-medium mb-1">Contraseña (máx. 10)</label>
+              <input
+                id="input_clave_profesor"
+                type="password"
+                maxlength="10"
+                placeholder="1234"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="input_materia_profesor" class="block text-sm font-medium mb-1">Materia / carrera inicial</label>
+              <input
+                id="input_materia_profesor"
+                type="text"
+                placeholder="Ej. Calculo 1"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg text-sm transition"
+            >
+              Registrar profesor
+            </button>
+          </form>
+
+          <hr class="my-5 border-slate-200" />
+          <h3 class="text-sm font-bold uppercase tracking-wide text-slate-500 mb-3">Profesores registrados</h3>
+          <ul id="lista_profesores_admin" class="space-y-2 text-sm"></ul>
+        </div>
+      </section>
+
+      <!-- COLUMNA 3: ESTUDIANTES -->
+      <section class="bg-white rounded-xl shadow p-5 flex flex-col justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 mb-3">3. Estudiantes</h2>
+          <form id="form_estudiante_admin" class="space-y-3">
+            <div>
+              <label for="input_nombre_estudiante" class="block text-sm font-medium mb-1">Nombre y apellido</label>
+              <input
+                id="input_nombre_estudiante"
+                type="text"
+                placeholder="Ej. Maria Lopez"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="input_correo_estudiante" class="block text-sm font-medium mb-1">Correo</label>
+              <input
+                id="input_correo_estudiante"
+                type="email"
+                placeholder="maria@est.com"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="input_clave_estudiante" class="block text-sm font-medium mb-1">Contraseña (máx. 10)</label>
+              <input
+                id="input_clave_estudiante"
+                type="password"
+                maxlength="10"
+                placeholder="1234"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="input_programa_estudiante" class="block text-sm font-medium mb-1">Materia / carrera asignada</label>
+              <input
+                id="input_programa_estudiante"
+                type="text"
+                placeholder="Ej. Calculo 1"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 rounded-lg text-sm transition"
+            >
+              Registrar estudiante
+            </button>
+          </form>
+
+          <hr class="my-5 border-slate-200" />
+          <h3 class="text-sm font-bold uppercase tracking-wide text-slate-500 mb-3">Estudiantes registrados</h3>
+          <ul id="lista_estudiantes_admin" class="space-y-2 text-sm"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/admin/admin.js"></script>
+</body>
+</html>

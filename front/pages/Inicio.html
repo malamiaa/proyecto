@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula Virtual - Inicio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-800 p-4 gap-4">
+
+  <!-- BANNER SUPERIOR DE LA MATERIA -->
+  <header
+    id="banner_materia"
+    class="relative h-52 bg-rose-200 bg-cover bg-center rounded-2xl border border-slate-200 flex flex-col justify-end p-6 shadow-sm overflow-visible transition-all"
+    style="background-image: url('../assets/img/calculo.jpg');"
+  >
+    <!-- Capa suave para que el texto sea legible sobre la imagen -->
+    <div class="absolute inset-0 bg-black/40 rounded-2xl"></div>
+
+    <div class="relative z-10 flex items-end justify-between w-full">
+      <!-- Izquierda: Nombre de la materia (clic para cambiar) y nombre del profesor -->
+      <div class="flex items-baseline gap-6 relative">
+        <div>
+          <button
+            type="button"
+            id="titulo_materia"
+            class="text-4xl font-bold text-white hover:text-rose-100 transition cursor-pointer flex items-center gap-2"
+            title="Haz clic para cambiar de materia"
+          >
+            Calculo 1
+          </button>
+
+          <!-- Menú desplegable de las 2 materias -->
+          <div
+            id="menu_materias"
+            class="hidden absolute left-0 mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-30"
+          >
+            <button
+              type="button"
+              id="opcion_materia_1"
+              class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100 cursor-pointer"
+            >
+              Calculo 1
+            </button>
+            <button
+              type="button"
+              id="opcion_materia_2"
+              class="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100 border-t border-slate-200 cursor-pointer"
+            >
+              Programacion 1
+            </button>
+          </div>
+        </div>
+
+        <span id="nombre_profesor" class="text-base font-medium text-white">
+          Luis Perez
+        </span>
+      </div>
+
+      <!-- Derecha: Nombre del usuario logueado y botón salir -->
+      <div class="flex items-center gap-3">
+        <span id="nombre_usuario" class="text-base font-medium text-white">
+          Leonardo Cardozo
+        </span>
+        <button
+          type="button"
+          id="boton_salir"
+          class="text-xs font-medium px-3.5 py-1.5 rounded-xl bg-white text-slate-800 hover:bg-slate-100 border border-slate-200 shadow-sm cursor-pointer"
+        >
+          Salir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL: CALENDARIO A LA IZQUIERDA + TABLÓN A LA DERECHA -->
+  <main class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4">
+
+    <!-- COLUMNA IZQUIERDA: CALENDARIO -->
+    <section class="md:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+      <!-- Barra superior del calendario con mes y botones -->
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="titulo_mes" class="text-lg font-semibold text-slate-800">
+          Noviembre 2026
+        </h2>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="boton_mes_anterior"
+            class="p-1.5 rounded-xl hover:bg-slate-100 border border-slate-200 cursor-pointer"
+            title="Mes anterior"
+          >
+            <img src="../assets/iconos/antes.png" alt="Anterior" class="w-5 h-5">
+          </button>
+
+          <button
+            type="button"
+            id="boton_mes_siguiente"
+            class="p-1.5 rounded-xl hover:bg-slate-100 border border-slate-200 cursor-pointer"
+            title="Mes siguiente"
+          >
+            <img src="../assets/iconos/siguiente.png" alt="Siguiente" class="w-5 h-5">
+          </button>
+
+          <!-- Botones exclusivos para el rol profesor -->
+          <div id="botones_profesor" class="flex items-center gap-2 ml-1">
+            <button
+              type="button"
+              id="boton_agregar"
+              class="p-1.5 rounded-xl hover:bg-slate-100 border border-slate-200 cursor-pointer"
+              title="Agregar actividad"
+            >
+              <img src="../assets/iconos/agregar.png" alt="Agregar" class="w-5 h-5">
+            </button>
+
+            <button
+              type="button"
+              id="boton_borrar"
+              class="p-1.5 rounded-xl hover:bg-slate-100 border border-slate-200 cursor-pointer"
+              title="Eliminar actividad seleccionada"
+            >
+              <img src="../assets/iconos/borrar.png" alt="Borrar" class="w-5 h-5">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Encabezado de días de la semana -->
+      <div class="grid grid-cols-7 text-center text-xs font-semibold text-slate-500 mb-2">
+        <div>Lun</div>
+        <div>Mar</div>
+        <div>Mié</div>
+        <div>Jue</div>
+        <div>Vie</div>
+        <div>Sáb</div>
+        <div>Dom</div>
+      </div>
+
+      <!-- Cuadrícula donde JS dibuja los días y el punto de notificación -->
+      <div id="cuadricula_calendario" class="grid grid-cols-7 gap-1.5 text-center text-sm">
+        <!-- Se llena dinámicamente con JavaScript -->
+      </div>
+
+      <p id="fecha_seleccionada_texto" class="mt-4 text-xs text-slate-500">
+        Día seleccionado: ninguno
+      </p>
+    </section>
+
+    <!-- COLUMNA DERECHA: TABLÓN DE ACTIVIDADES -->
+    <section class="md:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-3">
+        <h2 class="text-lg font-semibold text-slate-800">
+          Tablón de actividades del semestre
+        </h2>
+        <span id="contador_actividades" class="text-xs font-medium px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+          0 actividades
+        </span>
+      </div>
+
+      <!-- Lista vertical 1 por 1 de actividades -->
+      <div id="tablon_actividades" class="space-y-3 overflow-y-auto">
+        <!-- Aquí JS agrega las tarjetas de cada actividad -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white rounded-xl border border-slate-200 text-slate-600 text-xs px-4 py-2.5 font-medium shadow-sm">
+    Desarrollado por Leo
+  </footer>
+
+
+  <!-- MODAL SENCILLO PARA QUE EL PROFESOR AGREGUE ACTIVIDAD -->
+  <div
+    id="modal_actividad"
+    class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50"
+  >
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl">
+      <h3 class="text-lg font-bold text-slate-800 mb-4">Nueva Actividad</h3>
+
+      <form id="formulario_actividad" class="space-y-4">
+        <div>
+          <label for="input_titulo_actividad" class="block text-xs font-medium text-slate-600 mb-1">
+            Título de la actividad
+          </label>
+          <input
+            type="text"
+            id="input_titulo_actividad"
+            required
+            placeholder="Ej: Taller de derivadas"
+            class="w-full px-3 py-2 rounded-xl bg-white text-slate-800 border border-slate-300 text-sm focus:outline-none focus:border-slate-500"
+          >
+        </div>
+
+        <div>
+          <label for="input_fecha_entrega" class="block text-xs font-medium text-slate-600 mb-1">
+            Fecha de entrega (elegida en el calendario)
+          </label>
+          <input
+            type="date"
+            id="input_fecha_entrega"
+            required
+            class="w-full px-3 py-2 rounded-xl bg-white text-slate-800 border border-slate-300 text-sm focus:outline-none focus:border-slate-500"
+          >
+        </div>
+
+        <div>
+          <label for="input_descripcion_actividad" class="block text-xs font-medium text-slate-600 mb-1">
+            Descripción
+          </label>
+          <textarea
+            id="input_descripcion_actividad"
+            rows="3"
+            required
+            placeholder="Escribe las instrucciones de la actividad..."
+            class="w-full px-3 py-2 rounded-xl bg-white text-slate-800 border border-slate-300 text-sm focus:outline-none focus:border-slate-500"
+          ></textarea>
+        </div>
+
+        <!-- Campo de PDF solo visual (sin subida real al backend) -->
+
+        <div>
+          <label for="input_pdf_visual" class="block text-xs font-medium text-slate-600 mb-1">
+            Adjuntar guía PDF (opcional)
+          </label>
+          <input
+            type="file"
+            id="input_pdf_visual"
+            accept=".pdf"
+            class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border file:border-slate-300 file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer"
+          >
+
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="boton_cancelar_modal"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-medium text-slate-700 cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            id="boton_guardar_actividad"
+            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-semibold text-white cursor-pointer"
+          >
+            Publicar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/calendario/inicio.js"></script>
+</body>
+</html>
